@@ -24,6 +24,7 @@ const MIME = {
     '.json': 'application/json',
     '.png': 'image/png',
     '.svg': 'image/svg+xml',
+    '.woff2': 'font/woff2',
     '.mp3': 'audio/mpeg',
     '.wav': 'audio/wav',
     '.webmanifest': 'application/manifest+json'

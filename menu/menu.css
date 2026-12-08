@@ -1,38 +1,12 @@
-/* Title screen: navy hero with the brand's teal and orange circles. */
+/* Title screen: black ground with the reversed goose, like the dark logo. Flat: no shapes, no shadows. */
 .home {
     position: relative;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     overflow: hidden;
-    background: var(--lg-navy);
-    color: #fff;
-    isolation: isolate;
-}
-
-.home::before,
-.home::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    border-radius: 50%;
-}
-
-.home::before {
-    width: 36rem;
-    height: 36rem;
-    top: -24rem;
-    left: -13rem;
-    background: var(--lg-teal);
-    opacity: 0.9;
-}
-
-.home::after {
-    width: 30rem;
-    height: 30rem;
-    bottom: -16rem;
-    right: -8rem;
-    background: var(--lg-orange);
+    background: var(--lg-black);
+    color: var(--lg-on-dark);
 }
 
 .home-inner {
@@ -47,14 +21,9 @@
 }
 
 .home-logo {
-    width: 8.5rem;
-    height: 8.5rem;
+    width: auto;
+    height: 10rem;
     margin-bottom: 1.6rem;
-    padding: 0.6rem;
-    border-radius: 50%;
-    border: 5px solid var(--lg-orange);
-    background: #fff;
-    box-shadow: var(--lg-shadow);
 }
 
 .hero-headline {
@@ -63,17 +32,17 @@
     gap: 0.14em;
     margin: 0.5rem 0 1.4rem;
     font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
     line-height: 0.98;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.02em;
 }
 
 .hero-headline span {
     display: block;
     padding: 0.12em 0.24em 0.18em;
-    border-radius: 0.12em;
-    background: var(--lg-cream);
-    color: var(--lg-navy-deep);
-    box-shadow: 0.08em 0.08em 0 var(--lg-orange);
+    border-radius: 0.22em;
+    background: var(--lg-white);
+    color: var(--lg-ink);
 }
 
 
@@ -91,32 +60,30 @@
 
 .btn-light-outline {
     background: transparent !important;
-    border-color: rgba(255, 255, 255, 0.72) !important;
-    color: #fff !important;
+    border-color: var(--lg-on-dark) !important;
+    color: var(--lg-on-dark) !important;
 }
 
 .btn-light-outline:hover {
-    background: #fff !important;
-    color: var(--lg-navy) !important;
+    background: var(--lg-on-dark) !important;
+    color: var(--lg-ink) !important;
 }
 
 .home-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     width: min(1280px, calc(100% - 3rem));
     margin: 0 auto;
     padding: 0 0 2rem;
-    color: #c2d3db;
-    font-weight: 600;
 }
 
 .btn-quiet {
     min-height: 0 !important;
     padding: 0.45rem 1rem !important;
-    background: rgba(7, 28, 46, 0.35) !important;
-    border-color: rgba(255, 255, 255, 0.25) !important;
-    color: #fff !important;
+    background: transparent !important;
+    border-color: var(--lg-on-dark-muted) !important;
+    color: var(--lg-on-dark) !important;
 }
 
 /* "This season" card, echoing the website's hero panel. */
@@ -124,16 +91,15 @@
     /* Tokens the shared game icons expect. */
     --red: var(--lg-red);
     --blue: var(--lg-blue);
-    --ink: var(--lg-navy);
-    --element: #9aa3b5;
+    --ink: var(--lg-ink);
+    --element: #b3aca6;
     --wall: #d9a55c;
-    --empty: #c4c4c4;
+    --empty: var(--lg-rule);
 
     padding: 1.8rem;
-    border-radius: 1rem;
+    border-radius: var(--lg-radius-card);
     background: var(--lg-surface);
     color: var(--lg-text);
-    box-shadow: var(--lg-shadow);
 }
 
 .game-art {
@@ -144,8 +110,8 @@
     height: 11rem;
     margin: 1rem 0 1.2rem;
     padding: 1.2rem;
-    border-radius: 0.65rem;
-    background: var(--lg-teal-tint);
+    border-radius: 0.9rem;
+    background: var(--lg-orange-wash);
 }
 
 .game-art .icon-hex {
@@ -154,7 +120,7 @@
 
 .game-name {
     font-size: 2rem;
-    letter-spacing: -0.045em;
+    font-weight: 900;
 }
 
 
@@ -178,4 +144,9 @@
     font-size: 0.85rem;
     font-weight: 700;
     opacity: 0.75;
+}
+
+/* On black the eyebrow uses the logo orange (7.7:1); the game card keeps the light-ground orange. */
+.home-eyebrow {
+    color: var(--lg-orange);
 }

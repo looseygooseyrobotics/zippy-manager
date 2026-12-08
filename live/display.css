@@ -59,23 +59,20 @@ body {
 .brand-text b {
     color: var(--text);
     font-size: 2.4rem;
-    letter-spacing: -0.03em;
+    font-weight: 900;
 }
 
 .brand-text small {
     color: var(--lg-orange);
     font-size: 1.8rem;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
 .brand-logo {
-    width: 6.4rem;
-    height: 6.4rem;
-    border-radius: 50%;
-    border: 0.4rem solid var(--lg-orange);
-    background: #fff;
+    width: auto;
+    height: 7rem;
 }
 
 /* ---------- live layout ---------- */
@@ -467,7 +464,7 @@ body {
 [data-theme="flat"] .red .stat,
 [data-theme="flat"] .blue .stat {
     background: var(--red);
-    box-shadow: 0 0.8rem 0 var(--ink);
+    border: var(--lg-stroke) solid var(--ink);
     color: #fff;
 }
 
@@ -583,7 +580,7 @@ body {
 .on-deck.calling .on-deck-tag {
     border-color: var(--lg-orange);
     background: var(--lg-orange);
-    color: #fff;
+    color: var(--lg-ink);
 }
 
 .on-deck.calling .on-deck-teams span:not(.ready) {
@@ -715,9 +712,9 @@ body {
 }
 
 .board-dot.active {
-    background: var(--lg-teal);
-    border-color: var(--lg-teal);
-    color: #fff;
+    background: var(--lg-orange);
+    border-color: var(--lg-orange);
+    color: var(--lg-ink);
 }
 
 .board-body {
@@ -870,11 +867,11 @@ body {
 }
 
 .sched-row.current {
-    box-shadow: 0 0 0 0.5rem var(--lg-teal);
+    box-shadow: 0 0 0 0.5rem var(--lg-orange);
 }
 
 .sched-row.current .label {
-    color: var(--lg-teal);
+    color: var(--lg-orange);
 }
 
 /* ---------- alliance selection ---------- */
@@ -901,7 +898,7 @@ body {
 }
 
 .ab-done {
-    color: var(--lg-teal);
+    color: var(--lg-orange);
 }
 
 .ab-body {
@@ -947,7 +944,7 @@ body {
 }
 
 .ab-seed.picking {
-    box-shadow: 0 0 0 0.5rem var(--lg-teal);
+    box-shadow: 0 0 0 0.5rem var(--lg-orange);
 }
 
 .ab-pair {
@@ -976,8 +973,8 @@ body {
 }
 
 .ab-team.captain {
-    background: var(--lg-teal);
-    color: #fff;
+    background: var(--lg-orange);
+    color: var(--lg-ink);
 }
 
 .ab-team.partner {
@@ -986,8 +983,8 @@ body {
 }
 
 .ab-team.pending {
-    border: 0.3rem dashed var(--lg-teal);
-    color: var(--lg-teal);
+    border: 0.3rem dashed var(--lg-orange);
+    color: var(--lg-orange);
     animation: ab-pulse 1.4s ease-in-out infinite;
 }
 
@@ -1056,11 +1053,12 @@ body {
 }
 
 .ab-pool-team.is-captain {
-    background: var(--lg-teal);
+    background: var(--lg-orange);
+    color: var(--lg-ink);
 }
 
 .ab-pool-team.is-captain .ab-rank {
-    color: #fff;
+    color: var(--lg-ink);
 }
 
 .ab-tag {
@@ -1104,7 +1102,7 @@ body {
 
 .bk-round-name {
     margin: 0;
-    color: var(--lg-teal);
+    color: var(--lg-orange);
     font-size: 2.2rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -1127,7 +1125,7 @@ body {
 }
 
 .bk-match.current {
-    box-shadow: 0 0 0 0.5rem var(--lg-teal);
+    box-shadow: 0 0 0 0.5rem var(--lg-orange);
 }
 
 .bk-label {
@@ -1141,7 +1139,8 @@ body {
 }
 
 .bk-match.current .bk-label {
-    background: var(--lg-teal);
+    background: var(--lg-orange);
+    color: var(--lg-ink);
 }
 
 .bk-tag {

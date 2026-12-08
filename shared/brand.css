@@ -1,27 +1,59 @@
 /* Loosey Goosey Robotics brand kit, shared by every screen in the app.
-   Palette, type, and components follow looseygooseyrobotics.github.io. */
+   Palette, type and shape follow the website's design system
+   (looseygooseyrobotics.github.io: public/styles/tokens.css and design-system/README.md).
+   Everything comes from the goose: ink line art, white body, one orange beak.
+   No drop shadows anywhere; edges are a 2px ink stroke. */
+
+/* Nunito ships with the app (shared/fonts, SIL Open Font License) so venues
+   with no internet still get the brand type. One variable file covers 200-1000. */
+@font-face {
+    font-family: "Nunito";
+    src: url("fonts/nunito-variable.woff2") format("woff2");
+    font-weight: 200 1000;
+    font-style: normal;
+    font-display: swap;
+}
 
 :root {
-    --lg-navy: #102a43;
-    --lg-navy-deep: #071c2e;
-    --lg-navy-soft: #1f4566;
-    --lg-teal: #00a9a5;
-    --lg-teal-dark: #007d7a;
-    --lg-teal-tint: #e1f4f2;
-    --lg-orange: #ff7043;
-    --lg-orange-hover: #ff8a65;
-    --lg-yellow: #ffcf4c;
-    --lg-cream: #f7f5ef;
-    --lg-surface: #ffffff;
-    --lg-text: #102a43;
-    --lg-text-soft: #486176;
-    --lg-border: #c8d9dc;
-    --lg-shadow: 0 18px 42px rgba(7, 28, 46, 0.13);
-    --lg-shadow-soft: 0 10px 24px rgba(7, 28, 46, 0.08);
+    /* Brand: the three colors in the logo */
+    --lg-ink: #231f20;          /* The goose's outline: text, strokes, ink buttons, dark grounds */
+    --lg-black: #000000;        /* The ground the reversed logo sits on: home screen, audience display */
+    --lg-orange: #fe7301;       /* The beak. Primary buttons and marks; orange text only on dark grounds */
+    --lg-white: #ffffff;
 
-    /* Game alliance colors, tuned to sit well beside the brand palette. */
-    --lg-red: #e0393e;
-    --lg-blue: #2268d6;
+    /* Orange, adjusted for jobs the logo orange can't do */
+    --lg-orange-text: #c2410c;  /* Orange as text on light grounds (5.2:1 white, 4.6:1 bg) */
+    --lg-orange-hover: #ff8f3a; /* Hover fill for orange buttons */
+    --lg-orange-tint: #ffd2ad;  /* Mid fills (ink text 11.7:1) */
+    --lg-orange-wash: #fff1e5;  /* Current-row and selected highlights on light grounds */
 
-    --lg-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    /* Surfaces and text on light grounds */
+    --lg-bg: #f3f1ec;           /* Page ground */
+    --lg-surface: var(--lg-white);
+    --lg-text: var(--lg-ink);
+    --lg-text-soft: #5a5350;    /* Secondary text (6.7:1 on bg) */
+    --lg-border: var(--lg-ink); /* Card, input and button stroke */
+    --lg-rule: #d8d3cd;         /* Hairlines inside a card: table rows, dividers */
+    --lg-ink-hover: #3d3637;    /* Hover fill for ink buttons */
+    --lg-disabled-fill: #e8e4df;
+    --lg-disabled-text: #6b6461; /* 4.6:1 on disabled-fill */
+    --lg-header-glass: rgba(243, 241, 236, 0.94);
+
+    /* Text on dark grounds (--lg-black, --lg-ink) */
+    --lg-on-dark: var(--lg-white);
+    --lg-on-dark-soft: #e4dfdb;  /* 15.9:1 black, 12.3:1 ink */
+    --lg-on-dark-muted: #aaa29d; /* 8.4:1 black, 6.5:1 ink */
+
+    /* Game colors. Not brand colors: they carry meaning on the field and in the UI. */
+    --lg-red: #e0393e;          /* Red alliance */
+    --lg-blue: #2268d6;         /* Blue alliance */
+    --lg-yellow: #ffcf4c;       /* Penalties, pause, warnings */
+    --lg-green: #2f9e57;        /* Connected, success */
+
+    /* Shape */
+    --lg-stroke: 2px;
+    --lg-radius-card: 1.25rem;
+    --lg-radius-pill: 999px;
+
+    --lg-font: Nunito, ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
 }

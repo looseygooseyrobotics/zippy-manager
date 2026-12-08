@@ -37,16 +37,13 @@ button:disabled {
     gap: 12px;
     padding: 12px 20px;
     background: var(--bg-2);
-    border-bottom: 1px solid rgba(16, 42, 67, 0.12);
+    border-bottom: var(--lg-stroke) solid var(--lg-ink);
 }
 
 .bar-logo {
-    width: 48px;
+    width: auto;
     height: 48px;
     margin-right: 6px;
-    border-radius: 50%;
-    border: 3px solid var(--lg-orange);
-    background: #fff;
 }
 
 .nav-btn {
@@ -95,12 +92,10 @@ button:disabled {
     height: 12px;
     border-radius: 50%;
     background: var(--good);
-    box-shadow: 0 0 10px var(--good);
 }
 
 .conn.offline .dot {
     background: var(--danger);
-    box-shadow: 0 0 10px var(--danger);
 }
 
 /* ---------- shared bits ---------- */
@@ -446,7 +441,7 @@ button:disabled {
     background: var(--field);
     border: 10px solid var(--wall);
     border-radius: 6px;
-    box-shadow: 0 0 0 var(--outline) var(--ink), 0 20px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 0 0 var(--outline) var(--ink);
 }
 
 .zone {
@@ -758,7 +753,6 @@ button:disabled {
     color: #fff;
     font-size: 18px;
     font-weight: 600;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     z-index: 20;
 }
 
@@ -879,23 +873,20 @@ button:disabled {
     align-items: center;
     gap: 1.5rem;
     padding: 0.7rem 1.5rem;
-    background: rgba(247, 245, 239, 0.94);
-    border-bottom: 1px solid rgba(16, 42, 67, 0.12);
+    background: var(--lg-header-glass);
+    border-bottom: var(--lg-stroke) solid var(--lg-ink);
     color: var(--lg-text);
 }
 
 .app-header .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: 0.6rem;
 }
 
 .app-header .logo {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    border: 3px solid var(--lg-orange);
-    background: #fff;
+    width: auto;
+    height: 3.2rem;
 }
 
 .app-header .brand strong,
@@ -904,12 +895,15 @@ button:disabled {
 }
 
 .app-header .brand strong {
-    letter-spacing: -0.03em;
+    font-size: 1.15rem;
+    font-weight: 900;
+    line-height: 1.05;
 }
 
 .app-header .brand small {
-    color: var(--lg-text-soft);
-    font-size: 0.82rem;
+    color: var(--lg-orange-text);
+    font-size: 0.85rem;
+    font-weight: 900;
 }
 
 .app-header .nav-pills {
@@ -925,21 +919,21 @@ button:disabled {
     border-radius: 999px;
     color: var(--lg-text-soft);
     font-size: 1rem;
-    font-weight: 650;
+    font-weight: 700;
 }
 
 .app-header .nav-pills button:hover {
-    background: rgba(16, 42, 67, 0.08);
+    background: var(--lg-orange-wash);
 }
 
 .app-header .nav-pills button:disabled {
-    color: #9aa8b4;
+    color: var(--lg-disabled-text);
     opacity: 1;
 }
 
 .app-header .nav-pills .active {
-    background: var(--lg-navy);
-    color: #fff;
+    background: var(--lg-ink);
+    color: var(--lg-on-dark);
 }
 
 .app-header .header-tools {
@@ -950,15 +944,15 @@ button:disabled {
 .app-header .tool-btn {
     min-height: 2.5rem;
     padding: 0.5rem 0.95rem;
-    border-radius: 0.65rem;
-    border: 2px solid var(--lg-border);
+    border-radius: var(--lg-radius-pill);
+    border: var(--lg-stroke) solid var(--lg-border);
+    background: var(--lg-surface);
     color: var(--lg-text);
     font-weight: 800;
 }
 
 .app-header .tool-btn:hover {
-    background: var(--lg-surface);
-    border-color: var(--lg-navy);
+    background: var(--lg-orange-wash);
 }
 
 /* The page header carries the logo, so the match bar below doesn't repeat it. */
@@ -992,7 +986,7 @@ button:disabled {
     padding: 0 14px 0 6px;
     border-radius: 999px;
     background: var(--panel-2);
-    border: 1px solid var(--lg-border);
+    border: var(--lg-stroke) solid var(--lg-border);
     color: var(--text);
     font-size: 15px;
     font-weight: 700;
@@ -1002,8 +996,8 @@ button:disabled {
 .tv-label {
     padding: 4px 9px;
     border-radius: 999px;
-    background: var(--lg-navy);
-    color: #fff;
+    background: var(--lg-ink);
+    color: var(--lg-on-dark);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -1011,6 +1005,7 @@ button:disabled {
 
 .tv-status.boards .tv-label {
     background: var(--lg-orange);
+    color: var(--lg-ink);
 }
 
 /* ---------- check-in ---------- */
@@ -1258,11 +1253,12 @@ button:disabled {
     padding: 12px 18px;
     border-radius: 14px;
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
 }
 
 .as-captain .as-label {
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--accent-ink);
+    opacity: 0.75;
 }
 
 .as-captain-name {
@@ -1304,18 +1300,18 @@ button:disabled {
     padding: 0 14px;
     border-radius: 14px;
     background: var(--panel-2);
-    border: 2px solid var(--lg-border);
+    border: var(--lg-stroke) solid var(--lg-border);
     font-size: 22px;
     font-weight: 800;
 }
 
 .as-team:active {
     scale: 0.95;
-    background: var(--lg-teal-tint);
+    background: var(--lg-orange-wash);
 }
 
 .as-rank {
-    color: var(--lg-orange);
+    color: var(--lg-orange-text);
     font-size: 16px;
 }
 
@@ -1374,7 +1370,7 @@ button:disabled {
 
 .as-chip.captain {
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
 }
 
 /* Once every alliance is set, the list takes the whole screen above Start bracket. */

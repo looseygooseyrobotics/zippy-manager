@@ -3,67 +3,69 @@
 /* Design tokens for the live pages, built on the Loosey Goosey brand kit.
    "arena" is the dark audience display; "flat" is the bright ref controller on phones and tablets. */
 
+/* Arena: the audience display. Black ground like the reversed logo, warm ink panels. */
 :root,
 [data-theme="arena"] {
-    --bg: var(--lg-navy-deep);
-    --bg-2: #0b243b;
-    --panel: #12304d;
-    --panel-2: #1a3d5f;
-    --panel-inset: #0a2238;
-    --text: #ffffff;
-    --muted: #93a9bc;
-    --ink: var(--lg-navy-deep);
+    --bg: var(--lg-black);
+    --bg-2: #141213;
+    --panel: #1f1b1c;
+    --panel-2: #2e2829;
+    --panel-inset: #0f0d0d;
+    --text: var(--lg-on-dark);
+    --muted: var(--lg-on-dark-muted);
+    --ink: var(--lg-ink);
     --red: #ff4d55;
     --red-deep: #6e1623;
     --red-glow: rgba(255, 77, 85, 0.42);
     --blue: #3d8bff;
     --blue-deep: #123a73;
     --blue-glow: rgba(61, 139, 255, 0.42);
-    --empty: #2b4661;
-    --element: #9fb0c0;
+    --empty: #3a3435;
+    --element: #a8a19c;
     --wall: #d9a55c;
-    --bar: var(--lg-cream);
-    --wheel: #26394d;
+    --bar: var(--lg-bg);
+    --wheel: #2e2829;
     --penalty: var(--lg-yellow);
     --warn: var(--lg-yellow);
     --danger: #ff4d55;
-    --good: var(--lg-teal);
-    --accent: var(--lg-teal);
-    --accent-ink: #ffffff;
+    --good: var(--lg-green);
+    --accent: var(--lg-orange);
+    --accent-ink: var(--lg-ink);
     --field: #7d7a70;
     --radius: 18px;
     --outline: 0px;
 }
 
+/* Flat: the ref controller on phones and tablets. Light ground, ink strokes, orange primary. */
 [data-theme="flat"] {
-    --bg: var(--lg-cream);
-    --bg-2: #ffffff;
-    --panel: #ffffff;
-    --panel-2: #f3f1ea;
-    --panel-inset: var(--lg-teal-tint);
+    --bg: var(--lg-bg);
+    --bg-2: var(--lg-white);
+    --panel: var(--lg-white);
+    --panel-2: var(--lg-bg);
+    --panel-inset: var(--lg-orange-wash);
     --text: var(--lg-text);
     --muted: var(--lg-text-soft);
-    --ink: var(--lg-navy);
+    --ink: var(--lg-ink);
     --red: var(--lg-red);
     --red-deep: var(--lg-red);
     --red-glow: rgba(224, 57, 62, 0.25);
     --blue: var(--lg-blue);
     --blue-deep: var(--lg-blue);
     --blue-glow: rgba(34, 104, 214, 0.25);
-    --empty: var(--lg-border);
-    --element: #aab6c0;
+    --empty: var(--lg-rule);
+    --element: #b3aca6;
     --wall: #d9a55c;
-    --bar: var(--lg-cream);
-    --wheel: #2c3e50;
+    --bar: var(--lg-bg);
+    --wheel: var(--lg-ink);
     --penalty: var(--lg-orange);
     --warn: var(--lg-yellow);
     --danger: var(--lg-red);
-    --good: var(--lg-teal-dark);
-    --accent: var(--lg-teal-dark);
-    --accent-ink: #ffffff;
+    --good: var(--lg-green);
+    --accent: var(--lg-orange);
+    --accent-ink: var(--lg-ink);
     --field: #b8b4a8;
     --radius: 16px;
-    --outline: 2px;
+    --outline: var(--lg-stroke);
 }
 
 *,

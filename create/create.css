@@ -22,9 +22,9 @@
 #team-list {
     width: 100%;
     padding: 0.7rem 0.85rem;
-    border: 2px solid var(--lg-border);
-    border-radius: 0.65rem;
-    background: var(--lg-cream);
+    border: var(--lg-stroke) solid var(--lg-border);
+    border-radius: 0.9rem;
+    background: var(--lg-white);
     color: var(--lg-text);
     font: inherit;
     font-weight: 700;
@@ -43,9 +43,8 @@
 
 #match-count:focus,
 #team-list:focus {
-    outline: none;
-    border-color: var(--lg-teal);
-    background: #fff;
+    outline: 3px solid var(--lg-ink);
+    outline-offset: 2px;
 }
 
 #error {
@@ -96,26 +95,24 @@
     min-width: 2.4rem;
     padding: 0.3rem 0.8rem;
     border-radius: 999px;
-    border: 2px solid var(--lg-border);
+    border: var(--lg-stroke) solid var(--lg-border);
     background: var(--lg-surface);
-    color: var(--lg-navy);
+    color: var(--lg-ink);
     font-weight: 800;
 }
 
 .match-suggest .chip:hover {
-    border-color: var(--lg-teal);
-    background: var(--lg-teal-tint);
-    transform: none;
+    background: var(--lg-orange-wash);
 }
 
 .match-suggest .chip.active {
-    border-color: var(--lg-teal-dark);
-    background: var(--lg-teal-dark);
-    color: #fff;
+    border-color: var(--lg-ink);
+    background: var(--lg-ink);
+    color: var(--lg-on-dark);
 }
 
 .suggest-warn {
     flex-basis: 100%;
-    color: #b4541f;
+    color: var(--lg-orange-text);
     font-weight: 700;
 }

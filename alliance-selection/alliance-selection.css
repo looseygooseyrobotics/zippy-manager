@@ -22,7 +22,7 @@
 #captain-heading {
     margin: 0 0 0.2rem;
     font-size: 1.6rem;
-    letter-spacing: -0.03em;
+    font-weight: 900;
 }
 
 /* Partner choices: a grid of team tiles. */
@@ -37,17 +37,16 @@
     min-height: 3.4rem;
     background: var(--lg-surface);
     border-color: var(--lg-border);
-    color: var(--lg-navy);
+    color: var(--lg-ink);
     font-size: 1.05rem;
 }
 
 #partner-list input[type="button"]:hover {
-    border-color: var(--lg-orange);
-    background: #fff4ef;
+    background: var(--lg-orange-wash);
 }
 
 #rankings tr.captain-team td {
-    background: #fff4ef;
+    background: var(--lg-orange-wash);
 }
 
 #rankings tr.captain-team td:first-child {
@@ -55,7 +54,7 @@
 }
 
 #rankings tr.selected-team td {
-    color: #9aa8b4;
+    color: var(--lg-disabled-text);
 }
 
 #rankings td:nth-child(2),
