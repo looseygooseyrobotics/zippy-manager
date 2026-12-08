@@ -210,13 +210,16 @@ function saveTournamentData(data) {
     controller.emitChange();
 }
 
-// Dialogs start in the last tournament's folder: since Electron 43 a dialog with no
-// defaultPath opens in Downloads instead of the folder the OS remembered.
+// Open and save dialogs are modal to the main window, so its buttons can't be pressed
+// behind them. They start in the last tournament's folder: since Electron 43 a dialog
+// with no defaultPath opens in Downloads instead of the folder the OS remembered.
 function chooseFile(dialogMethod, options = {}) {
     const lastPath = filepath || readSettings().lastTournamentPath;
     const dialogOptions = Object.assign(lastPath ? { defaultPath: path.dirname(lastPath) } : {}, options);
     try {
-        return dialogMethod(dialogOptions);
+        return win && !win.isDestroyed()
+            ? dialogMethod(win, dialogOptions)
+            : dialogMethod(dialogOptions);
     } catch (error) {
         return null;
     }
@@ -449,14 +452,16 @@ app.whenReady().then(async () => {
 
     ipcMain.on('change-page', (_event, page) => loadPage(page));
 
-    ipcMain.on('create-tournament', (_event, data) => {
+    // Resolves once the Save dialog closes, so the page can keep Create disabled until then.
+    ipcMain.handle('create-tournament', (_event, data) => {
         const selectedPath = chooseTournamentSavePath();
         if (!selectedPath) {
-            return;
+            return false;
         }
 
         openTournament(selectedPath, data);
         loadPage(SCHEDULE_PAGE);
+        return true;
     });
 
     ipcMain.on('load-tournament', chooseTournamentToLoad);

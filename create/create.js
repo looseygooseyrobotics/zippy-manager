@@ -118,6 +118,17 @@ $('#team-list, #match-count').on('input', renderMatchSuggestions);
 
 $('#gen-btn').on('click', generateSchedule);
 
-$('#create-btn').on('click', () => {
-    window.electronAPI.createTournament(window.tournamentUtils.createTournamentData(schedule, teamArray));
+// Create opens a Save dialog. Both buttons stay disabled until it closes, so extra clicks
+// can't queue up more dialogs. On success the app moves to the schedule page.
+$('#create-btn').on('click', async () => {
+    const buttons = $('#create-btn, #gen-btn').prop('disabled', true);
+    let created = false;
+    try {
+        created = await window.electronAPI.createTournament(
+            window.tournamentUtils.createTournamentData(schedule, teamArray));
+    } finally {
+        if (!created) {
+            buttons.prop('disabled', false);
+        }
+    }
 });
