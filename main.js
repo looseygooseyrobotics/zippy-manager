@@ -210,9 +210,13 @@ function saveTournamentData(data) {
     controller.emitChange();
 }
 
+// Dialogs start in the last tournament's folder: since Electron 43 a dialog with no
+// defaultPath opens in Downloads instead of the folder the OS remembered.
 function chooseFile(dialogMethod, options = {}) {
+    const lastPath = filepath || readSettings().lastTournamentPath;
+    const dialogOptions = Object.assign(lastPath ? { defaultPath: path.dirname(lastPath) } : {}, options);
     try {
-        return dialogMethod(options);
+        return dialogMethod(dialogOptions);
     } catch (error) {
         return null;
     }
